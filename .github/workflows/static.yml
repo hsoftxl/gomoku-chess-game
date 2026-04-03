@@ -1,0 +1,52 @@
+name: Static Site Check
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      
+      - name: Check required files
+        run: |
+          echo "Checking required files..."
+          if [ ! -f "index.html" ]; then
+            echo "❌ Error: index.html not found!"
+            exit 1
+          fi
+          if [ ! -f "style.css" ]; then
+            echo "❌ Error: style.css not found!"
+            exit 1
+          fi
+          if [ ! -f "game.js" ]; then
+            echo "❌ Error: game.js not found!"
+            exit 1
+          fi
+          echo "✅ All required files found!"
+          
+      - name: Validate HTML
+        run: |
+          echo "Validating HTML structure..."
+          if grep -q "<!DOCTYPE html>" index.html; then
+            echo "✅ DOCTYPE found"
+          else
+            echo "⚠️  Warning: DOCTYPE not found"
+          fi
+          
+          if grep -q "<title>" index.html; then
+            echo "✅ Title tag found"
+          else
+            echo "⚠️  Warning: Title tag not found"
+          fi
+          
+      - name: File sizes
+        run: |
+          echo "File sizes:"
+          ls -lh index.html style.css game.js README.md LICENSE .gitignore
