@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五子棋游戏 - Gomoku</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-chess-board"></i> 五子棋游戏</h1>
+            <p class="subtitle">传统策略游戏 - 先连成五子者胜</p>
+        </header>
+
+        <div class="game-area">
+            <div class="game-info">
+                <div class="player-info">
+                    <div class="player black-player active" id="player-black">
+                        <div class="player-icon">
+                            <i class="fas fa-circle"></i>
+                        </div>
+                        <div class="player-details">
+                            <h3>黑棋玩家</h3>
+                            <div class="player-status">当前回合</div>
+                        </div>
+                    </div>
+                    <div class="vs">VS</div>
+                    <div class="player white-player" id="player-white">
+                        <div class="player-icon">
+                            <i class="far fa-circle"></i>
+                        </div>
+                        <div class="player-details">
+                            <h3>白棋玩家</h3>
+                            <div class="player-status">等待中</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-stats">
+                    <div class="stat">
+                        <div class="stat-label">回合数</div>
+                        <div class="stat-value" id="turn-count">0</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">游戏状态</div>
+                        <div class="stat-value" id="game-status">进行中</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">用时</div>
+                        <div class="stat-value" id="game-time">00:00</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-board-container">
+                <div class="board-header">
+                    <h2><i class="fas fa-border-all"></i> 游戏棋盘</h2>
+                    <div class="board-size">
+                        <span>棋盘大小: 15×15</span>
+                    </div>
+                </div>
+                
+                <div class="board-wrapper">
+                    <canvas id="game-board" width="600" height="600"></canvas>
+                    <div class="board-overlay" id="board-overlay">
+                        <div class="winner-message" id="winner-message">
+                            <h2>游戏结束!</h2>
+                            <p id="winner-text">黑棋获胜!</p>
+                            <button id="restart-btn">重新开始游戏</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-controls">
+                <h3><i class="fas fa-gamepad"></i> 游戏控制</h3>
+                <div class="controls-grid">
+                    <button id="new-game-btn" class="btn-primary">
+                        <i class="fas fa-plus-circle"></i> 新游戏
+                    </button>
+                    <button id="undo-btn" class="btn-secondary">
+                        <i class="fas fa-undo"></i> 悔棋
+                    </button>
+                    <button id="hint-btn" class="btn-secondary">
+                        <i class="fas fa-lightbulb"></i> 提示
+                    </button>
+                    <button id="sound-toggle" class="btn-secondary">
+                        <i class="fas fa-volume-up"></i> 音效: 开
+                    </button>
+                </div>
+
+                <div class="rules-section">
+                    <h4><i class="fas fa-book"></i> 游戏规则</h4>
+                    <ul>
+                        <li>黑棋先行，双方轮流在棋盘交叉点落子</li>
+                        <li>先在横、竖、斜任意方向连成五子者获胜</li>
+                        <li>棋盘大小为15×15格</li>
+                        <li>点击棋盘交叉点放置棋子</li>
+                    </ul>
+                </div>
+
+                <div class="history-section">
+                    <h4><i class="fas fa-history"></i> 落子记录</h4>
+                    <div class="history-list" id="move-history">
+                        <div class="empty-history">暂无落子记录</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>五子棋游戏 - 使用 HTML5 Canvas 开发 | 按 F11 键全屏游戏</p>
+            <p class="copyright">© 2026 五子棋游戏 | 开源项目</p>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
